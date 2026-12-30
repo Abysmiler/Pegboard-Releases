@@ -1,26 +1,50 @@
 # Pegboard · Windows x64
 
-这里仅提供发行版。需要 WebView2。日常更新请用“设置 › 通用 › 检查更新”。
+Pegboard 是一个个人工作台。这里只提供安装文件，运行需要 WebView2（Windows 11 自带）。
 
-首次下载须通过独立可信渠道核对程序指纹与签名。校验和只能检查传输完整性。
+## 下载哪个
 
-## 资产（0.1.3 起）
+在 [Releases](https://github.com/Abysmiler/Pegboard-Releases/releases) 里选一个版本：
 
-| 资产 | 用途 |
+| 文件 | 适合 |
 | --- | --- |
-| Pegboard.exe / Pegboard.exe.sig | 应用内更新通道使用的裸程序；也可直接运行（原单文件形态） |
-| Pegboard-<版本>-setup.exe / .sig | 安装版：按用户安装，含开始菜单快捷方式与卸载器，不要求管理员权限 |
-| Pegboard-<版本>-portable.zip / .sig | 绿色便携版：解压到任意可写目录即用 |
-| SHA256SUMS.txt | 覆盖以上六件（程序与签名）的 SHA-256 清单 |
+| `Pegboard-<版本>-setup.exe` | 安装版，推荐。按用户安装，不需要管理员权限，带开始菜单快捷方式和卸载程序 |
+| `Pegboard-<版本>-portable.zip` | 绿色便携版。解压到任意可写目录，运行 `app\Pegboard.exe` |
+| `Pegboard.exe` | 供应用内更新使用，一般不用单独下载 |
 
-两种形态共用同一数据目录（%LOCALAPPDATA%\app.pegboard.workbench），卸载不删除数据；应用内升级继续替换 Pegboard.exe。
+标着 Pre-release 的四段版本（如 0.1.4.5）是预发行版，三段版本（如 0.1.4）是稳定版。
 
-## 核验
+**0.1.4 及更早的版本、以及 0.1.4.1，启动时需要授权文件；0.1.4.2 起不再需要。**
 
-每件程序另有 ECDSA P-256 / SHA-256 分离签名（64 字节 P1363）。签名覆盖五行 UTF-8 文本（LF 换行）：`Pegboard/1`、`windows-x86_64`、构建形态（`normal` / `installer` / `portable`）、不带 v 的版本号、该件的小写 SHA-256。校验和见 SHA256SUMS.txt。
+## 更新
 
-## 授权
+0.1.4.3 起，在“设置 › 更新”里点“检查更新”。默认只检查稳定版，打开“接收预发行版本”后也会检查预发行版。
 
-启动需要本机授权：首次启动在门禁页复制本机机器码，联系签发方获取 license.json 与 license-revocations.json 两份文件，用门禁页的「导入授权文件」导入；导入内容按同一套离线验签规则核验通过后才写入本机。更换系统或主板后机器码变化，需按支持政策重新签发。
+- 从 0.1.4 或更早的安装版换到 0.1.4.1 及以后的版本：请先卸载旧版，再安装新版。旧数据会保留在原处，但不会自动迁移。
+- 0.1.4.4 已撤回，它无法在线升级。装过它的电脑请手动下载更新的版本安装一次。
 
-第三方许可与声明：[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)，程序内“设置 › 关于 › 第三方声明”亦内置同一内容。业务插件独立发行。
+## 数据在哪里
+
+0.1.4.1 起，安装版和便携版都把程序放在 `app\`，数据放在旁边的 `data\`，两者互不共用。卸载不会删除 `data\`。
+
+0.1.4 及更早的版本把数据放在 `%LOCALAPPDATA%\app.pegboard.workbench`。
+
+## 核验文件
+
+`SHA256SUMS.txt` 列出其他六个文件的 SHA-256，用来检查下载是否完整：
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\Pegboard-<版本>-setup.exe
+```
+
+每个程序另有一个 `.sig` 签名文件（ECDSA P-256 / SHA-256，64 字节 P1363 格式）。应用内更新会自动验证签名。签名内容是下面五行 UTF-8 文本，每行以 LF 结尾：
+
+1. `Pegboard/1`
+2. `windows-x86_64`
+3. 类型：`Pegboard.exe` 为 `normal`，安装版为 `installer`，便携版为 `portable`
+4. 不带 `v` 的版本号
+5. 该文件的 SHA-256（小写）
+
+## 许可
+
+第三方许可与声明见 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)，程序内也可以在“设置”里查看。插件单独发行。
